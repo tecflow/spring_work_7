@@ -1,0 +1,58 @@
+
+eyJhbGciOiJIUzM4NCJ9.eyJ1c2VybmFtZSI6ImFsaWNlYWRtaW4iLCJlbWFpbCI6ImFsaWNlLmFkbWluQGV4YW1wbGUuY29tIiwicm9sZSI6IlJPTEVfQURNSU4iLCJpYXQiOjE3NTY2ODE4OTcsImV4cCI6MTc1NjY4NTQ5N30.z9S8floD2FJjqDf77qjP_GUf7Wl0GQD-us-F1zDPvoxUkNnXDStaR5xP841-qsTi
+Register Admin:
+
+POST http://localhost:8080/admin/register
+
+{
+  "firstName": "Alice",
+  "lastName": "Admin",
+  "username": "aliceadmin",
+  "birthDate": "1985-05-10",
+  "email": "alice.admin@example.com",
+  "password": "Admin1234"
+}
+
+-------------------------------------------
+
+Delete Single User
+
+DELETE http://localhost:8080/admin/user/3
+
++ token
+
+-------------------------------------------
+
+Delete Multiple Users
+
+DELETE http://localhost:8080/admin/users
+
+[2, 4, 5]
+
++ token
+
+-------------------------------------------
+
+Promote User to Admin
+
+POST http://localhost:8080/admin/promote/6
+
++ token
+
+-------------------------------------------
+
+Delete Single Post
+
+DELETE http://localhost:8080/admin/post/2
+
++ token
+
+-------------------------------------------
+
+Delete All Posts by User
+
+DELETE http://localhost:8080/admin/posts/user/3
+
++ token
+
+/posts/user/3

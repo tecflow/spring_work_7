@@ -1,0 +1,59 @@
+Create Post
+
+POST http://localhost:8080/posts
+
+{
+  "text": "This is my first post!"
+}
+
++ token
+
+-------------------------------------------
+
+Update Post
+
+PUT http://localhost:8080/posts/1
+
+{
+  "text": "Updated text for my post"
+}
+
++ token
+
+-------------------------------------------
+
+Delete Post
+
+POST http://localhost:8080/posts/1
+
++ token
+
+-------------------------------------------
+
+Get Post
+
+POST http://localhost:8080/posts/1
+
+{
+  "text": "This is my first post!"
+}
+
+-------------------------------------------
+
+Get Posts
+
+POST http://localhost:8080/posts
+
+-------------------------------------------
+
+Like Post
+
+POST http://localhost:8080/posts/1/like
+
+-------------------------------------------
+
+Dislike Post
+
+DELETE http://localhost:8080/posts/1/like
+
+-------------------------------------------

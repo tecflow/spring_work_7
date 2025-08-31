@@ -1,0 +1,26 @@
+POST http://localhost:8080/users/register
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "username": "johndoe",
+  "birthDate": "1990-05-15",
+  "email": "johndoe@example.com",
+  "password": "password123"
+}
+
+-------------------------------------------
+
+POST http://localhost:8080/users/login
+
+{
+  "username": "johndoe",
+  "password": "password123"
+}
+
+-------------------------------------------
+
+{
+    "token": "eyJhbGciOiJIUzM4NCJ9.eyJ1c2VybmFtZSI6ImpvaG5kb2UiLCJlbWFpbCI6ImpvaG5kb2VAZXhhbXBsZS5jb20iLCJyb2xlIjoiUk9MRV9VU0VSIiwiaWF0IjoxNzU2NjgwMzgxLCJleHAiOjE3NTY2ODM5ODF9.UXSbHanBO5B9Uav5Yr7ZAf9ChAOCHqJqTqPUJYGQAmqA28un06RldK2cdSnwELFg",
+    "expiresAt": 1756683981279
+}

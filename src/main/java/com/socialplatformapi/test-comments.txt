@@ -1,0 +1,52 @@
+Add Comment
+
+POST http://localhost:8080/comments
+
+{
+  "postId": 1,
+  "text": "This is a sample comment."
+}
+
++ token
+
+-------------------------------------------
+
+Update Comment
+
+PUT http://localhost:8080/comments/1
+
+{
+  "text": "Updated comment text."
+}
+
++ token
+
+-------------------------------------------
+
+Delete Comment
+
+DELETE http://localhost:8080/comments/1
+
++ token
+
+-------------------------------------------
+
+Get Comments by Post
+
+GET http://localhost:8080/comments/by-post/{postId}?page=0
+
++ token
+
+-------------------------------------------
+
+Get Comments by User
+
+GET http://localhost:8080/comments/by-post/{username}?page=0
+
++ token
+
+-------------------------------------------
+
+
+
+
