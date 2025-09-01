@@ -48,7 +48,7 @@ public class UserService {
         return new AuthResponse(token, expiresAt);
     }
 
-    public Authentication authenticate(String token) {
+    public Authentication authenticate(String token) { //სტრინგ ტოკენს ვაქცევთ Authentication-ის ობიექტად OncePerRequestFilter-ში
         return jwtService.parseToken(token);
     }
 

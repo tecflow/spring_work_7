@@ -1,3 +1,8 @@
+{
+    "token": "eyJhbGciOiJIUzM4NCJ9.eyJ1c2VybmFtZSI6ImpvaG5kb2UiLCJlbWFpbCI6ImpvaG5kb2VAZXhhbXBsZS5jb20iLCJyb2xlIjoiUk9MRV9VU0VSIiwiaWF0IjoxNzU2NzIzNDE4LCJleHAiOjE3NTY3MjcwMTh9.bTpy8MfcB1l6SkfDDeuNQKd7TuRjQeYrH4SBa9DhWRhTc7RUwCee_7IL-2lMuFfW",
+    "expiresAt": 1756727018726
+}
+
 POST http://localhost:8080/users/register
 
 {

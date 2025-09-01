@@ -47,12 +47,12 @@ public class CustomAuthentication implements Authentication {
     }
 
     @Override
-    public Object getPrincipal() { //
+    public Object getPrincipal() {
         return username;
     }
 
     @Override
-    public boolean isAuthenticated() { //
+    public boolean isAuthenticated() {
         return authenticated;
     }
 
@@ -62,7 +62,7 @@ public class CustomAuthentication implements Authentication {
     }
 
     @Override
-    public String getName() { //
+    public String getName() {
         return username;
     }
 

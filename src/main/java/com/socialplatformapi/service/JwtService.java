@@ -43,7 +43,7 @@ public class JwtService {
         return Instant.now().plus(expirationMs, ChronoUnit.MILLIS).toEpochMilli();
     }
 
-    public Authentication parseToken(String token) {
+    public Authentication parseToken(String token) {  //JWT-ს ვაქცევთ CustomAuthentication-ის ობიექტად
         try {
             Jws<Claims> claimsJws = Jwts.parser()
                     .verifyWith(Keys.hmacShaKeyFor(secret.getBytes()))

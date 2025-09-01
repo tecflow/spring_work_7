@@ -18,7 +18,7 @@ public class AuthorizationService {
     private final JwtService jwtService;
     private final UserRepository userRepository;
 
-    public User getLoggedInUser(HttpServletRequest request) {
+    public User getLoggedInUser(HttpServletRequest request) { // ვიღებთ JWT-ს Authentication-ის ობიექტიდან, ვაქცევთ მას CustomAuthentication-ის ობიექტად და ამ იფორმაციით ვიღებთ იუზერს ბაზიდან
         String authHeader = request.getHeader("Authorization");
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             throw new InvalidCredentialsException("Missing or invalid Authorization header");
@@ -28,7 +28,6 @@ public class AuthorizationService {
         Authentication auth = jwtService.parseToken(token);
         CustomAuthentication customAuth = (CustomAuthentication) auth;
 
-        // ✅ Fetch persisted User from DB
         return userRepository.findByUsername(customAuth.getUsername())
                 .orElseThrow(() -> new InvalidCredentialsException("User not found"));
     }

@@ -17,7 +17,7 @@ import java.util.List;
 public class AdminService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final PostRepository postRepository; // inject PostRepository
+    private final PostRepository postRepository;
 
     public String registerAdmin(UserRegisterRequest request) {
         User admin = UserMapper.mapToEntity(request);
@@ -30,7 +30,7 @@ public class AdminService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new UserNotFoundException("User with id " + userId + " not found"));
 
-        userRepository.delete(user); // cascade deletes posts if set in User entity
+        userRepository.delete(user);
     }
 
     public void deleteUsers(List<Long> userIds) {
@@ -45,18 +45,17 @@ public class AdminService {
         return userRepository.save(user);
     }
 
-    // Delete a single post by its ID
     public void deletePost(Long postId) {
         postRepository.findById(postId)
                 .orElseThrow(() -> new RuntimeException("Post with id " + postId + " not found"));
         postRepository.deleteById(postId);
     }
 
-    // Delete all posts of a user by user ID
     public void deleteAllPostsByUser(Long userId) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new UserNotFoundException("User with id " + userId + " not found"));
-        postRepository.deleteAll(user.getPosts());
+        if (!userRepository.existsById(userId)) {
+            throw new UserNotFoundException("User with id " + userId + " not found");
+        }
+        postRepository.deleteAllByUserId(userId);
     }
 }
 
